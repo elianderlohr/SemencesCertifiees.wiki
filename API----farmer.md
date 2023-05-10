@@ -39,39 +39,51 @@ If there is a server error, the API will respond with:
 
 - 500: `{ loggedIn: false }`
 
-POST /logout
-Request Parameters
+### POST /logout
+
+#### Request Parameters
+
 This API endpoint does not expect any parameters.
 
-Response
+#### Response
+
 If successful, the API will respond with a status code of 200 and the message "Logout successful".
 
-POST /account
-Request Parameters
+### POST /account
+
+#### Request Parameters
+
 This API endpoint does not expect any parameters.
 
-Response
+#### Response
+
 The API will respond with a JSON object containing the following parameters:
 
-id (integer): The ID of the logged-in user.
-phone (string): The phone number of the logged-in user.
-signup_date (date): The date when the user signed up.
-certificates (integer): The number of certificates associated with the logged-in user.
+- `id` (integer): The ID of the logged-in user.
+- `phone` (string): The phone number of the logged-in user.
+- `signup_date` (date): The date when the user signed up.
+- `certificates` (integer): The number of certificates associated with the logged-in user.
+
 If there is a server error, the API will respond with:
 
-500: "Error: Server error"
-GET /certificates
-Request Parameters
+- 500: "Error: Server error"
+
+### GET /certificates
+
+#### Request Parameters
+
 This API endpoint does not expect any parameters.
 
-Response
+#### Response
+
 The API will respond with a JSON array containing the following parameters for each certificate:
 
-id (integer): The ID of the certificate.
-title (string): The title of the certificate.
-issued_date (date): The date when the certificate was issued.
-validity (integer): The validity of the certificate in months.
-farmer_id (integer): The ID of the farmer associated with the certificate.
+- `id` (integer): The ID of the certificate.
+- `title` (string): The title of the certificate.
+- `issued_date` (date): The date when the certificate was issued.
+- `validity` (integer): The validity of the certificate in months.
+- `farmer_id` (integer): The ID of the farmer associated with the certificate.
+
 If there is a server error, the API will respond with:
 
-500: "Error: Server error"
+- 500: "Error: Server error"
