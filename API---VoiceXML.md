@@ -55,7 +55,7 @@ Example:
 * `401 Unauthorized`: The API key is invalid.
 * `401 User does not exist`: The user does not exist in the database.
 
-### API Endpoint: POST /certificates.xml
+### POST /certificates.xml
 
 Retrieves a list of certificates for a user by their phone number and page number. 
 
