@@ -92,7 +92,7 @@ If there is a server error, the API will respond with:
 
 ## Laboratory Endpoint
 
-### `/login`
+#### POST `/login`
 This route handles authentication of a laboratory user and generates a JWT token. It expects a `POST` request with `username` and `password` fields in the request body. If successful, it returns a `200` response with the message "Login successful" and sets a session token.
 
 Potential Errors:
@@ -101,7 +101,7 @@ Potential Errors:
 - If the password provided doesn't match the laboratory user's password, the endpoint returns a `401` response with the message "Error: Wrong password".
 - If there is an error on the server-side, the endpoint returns a `500` response with the message "Error: Server error".
 
-### `/signedin`
+#### GET `/signedin`
 This route returns information about the currently signed in laboratory user. It expects a `GET` request and expects the JWT token to be stored in the session. If successful, it returns a `200` response with the laboratory user's information.
 
 Potential Errors:
@@ -157,3 +157,110 @@ This endpoint retrieves the certificates for a user.
 ##### Potential Errors
 
 - `500 Internal Server Error` if an error occurs while querying the database.
+
+## Certificates Endpoint
+
+### POST /
+Adds a certificate to the database for a farmer.
+
+**Request Body**
+- `phone` (string): The phone number of the farmer.
+- `pin` (string): The pin of the farmer.
+- `species` (string): The species of the crop.
+- `campaign` (string): The campaign of the crop.
+- `germination` (string): The germination of the crop.
+- `variety` (string): The variety of the crop.
+- `batch_number` (string): The batch number of the crop.
+- `purity` (number): The purity of the crop.
+- `language` (string): The language preference of the farmer (either "en" or "fr").
+
+**Response**
+- If successful, returns a JSON object with the `id` of the certificate added to the database.
+- If unsuccessful due to invalid input, returns a 400 status code and an error message.
+- If unsuccessful due to incorrect role, returns a 401 status code and an error message.
+- If unsuccessful due to server error, returns a 500 status code and an error message.
+
+**Potential Errors**
+- `Error: Wrong role`: The decoded role of the token is not "laboratory".
+- `Error: Invalid phone number`: The phone number contains invalid characters.
+- `Error: Phone or pin not set`: The phone number or pin is not set.
+- `Error: Species not set`: The species is not set.
+- `Error: Campaign not set`: The campaign is not set.
+- `Error: Germination not set`: The germination is not set.
+- `Error: Variety not set`: The variety is not set.
+- `Error: Batch number not set`: The batch number is not set.
+- `Error: Purity not set`: The purity is not set.
+- `Error: Language not supported or set`: The language preference is not "en" or "fr".
+- `Error: Server error`: There was a problem with the server.
+
+### POST /update
+Updates a certificate in the database for a laboratory.
+
+**Request Body**
+- `id` (number): The ID of the certificate to be updated.
+- `species` (string): The updated species of the crop.
+- `campaign` (string): The updated campaign of the crop.
+- `germination` (string): The updated germination of the crop.
+- `variety` (string): The updated variety of the crop.
+- `batch_number` (string): The updated batch number of the crop.
+- `purity` (number): The updated purity of the crop.
+- `language` (string): The updated language preference of the farmer.
+
+**Response**
+- If successful, returns a JSON object with the `id` of the updated certificate.
+- If unsuccessful due to invalid input, returns a 400 status code and an error message.
+- If unsuccessful due to incorrect role, returns a 401 status code and an error message.
+- If unsuccessful due to server error, returns a 500 status code and an error message.
+
+**Potential Errors**
+- `Error: Wrong role`: The decoded role of the token is not "laboratory".
+- `Error: Server error`: There was a problem with the server.
+
+### DELETE /
+Deletes a certificate from the database for a laboratory.
+
+**Request Body**
+- `id` (number): The ID of the certificate to be deleted.
+
+**Response**
+- If successful, returns a string confirming that the certificate was deleted.
+- If unsuccessful due to invalid input, returns a 400 status code and an error message.
+- If unsuccessful due to incorrect role, returns a 401 status code and an error message.
+- If unsuccessful due to server error, returns a 500 status code and an error message.
+
+**Potential Errors**
+- `Error: Wrong role`: The decoded role of the token is not "laboratory".
+- `Error: Server error`: There was a problem with the server.
+
+### GET /:id
+Retrieves a certificate from the database for a farmer or laboratory.
+
+**Parameters**
+- `id` (number): The ID of the certificate to be retrieved.
+
+**Response**
+- If successful and the certificate belongs to the laboratory, returns a JSON object with the certificate data.
+- If successful and the certificate belongs to the farmer, returns a JSON object with the certificate data.
+- If unsuccessful due to invalid input, returns a 400 status code and an error message.
+- If unsuccessful due to incorrect role or unauthorized access, returns a 401 status code and an error message.
+- If unsuccessful due to server error, returns a 500 status code and an error message.
+
+**Potential Errors**
+- `Error: Not logged in`: The user is not logged in.
+- `Error: Not authorized`: The certificate does not belong to the logged in user.
+- `Error: Not authorized`: The user does not have the correct role.
+- `Error: Server error`: There was a problem with the server.
+
+### GET /view/:id
+Retrieves a certificate from the database using the view ID.
+
+**Parameters**
+- `id` (number): The view ID of the certificate to be retrieved.
+
+**Response**
+- If successful, returns a JSON object with the certificate data.
+- If unsuccessful due to invalid input, returns a 400 status code and an error message.
+- If unsuccessful due to server error, returns a 500 status code and an error message.
+
+**Potential Errors**
+- `Error: Server error`: There was a problem with the server.
