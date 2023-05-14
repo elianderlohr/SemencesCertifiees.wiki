@@ -6,4 +6,5 @@ This project is part of the ICT4D course offered by the VU Amsterdam for the Mas
 * Elias Anderlohr
 * Zheng Zhang
 * Jonas Kouwenhoven
-* Ellis DondersMichelle Schifferstein
+* Ellis Donders
+* Michelle Schifferstein
